@@ -1,0 +1,373 @@
+/* responsive.css: loaded AFTER globals.css, so these rules win on small screens.
+   Phones: up to 759px. Tablets: 760px to 1023px. Also fixes for iOS Safari. */
+
+html { -webkit-tap-highlight-color: rgba(10, 85, 214, .15); }
+body { overflow-x: clip; }
+
+/* FIX: the header ignores pointer events so the floating pill does not block the page,
+   which also made the mobile tab bar (inside the header) impossible to tap. */
+.mobile-nav { pointer-events: auto; max-width: 520px; margin-inline: auto; }
+
+/* iOS Safari: fixed backgrounds jank, and 100vh is taller than the visible screen */
+@media (max-width: 1023px) { body { background-attachment: scroll; } }
+@supports (height: 100dvh) {
+  .lightbox { height: 94dvh; }
+  .admin-login { min-height: 100dvh; }
+}
+
+/* ---------- tablets (760px to 1023px) ---------- */
+@media (min-width: 760px) and (max-width: 1023px) {
+  .page-shell { width: calc(100% - 64px); }
+  .brand-caption { display: none; }
+  .hero-section { padding-top: 56px; }
+  .hero-graphic {width: 100%; max-width: 420px; justify-self: center; align-self: center; margin-inline: auto;}
+  .cta-band { margin: 72px 0; }
+}
+/* tablets show the top navigation instead of the phone tab bar */
+@media (min-width: 760px) and (max-width: 859px) {
+  .main-nav { display: flex; }
+  .mobile-nav { display: none; }
+  .site-footer { padding-bottom: 48px; }
+}
+
+/* ---------- admin, tablet and phone ---------- */
+@media (max-width: 959px) {
+  .admin-shell { width: calc(100% - 24px); padding-top: 12px; }
+  .admin-top { flex-wrap: wrap; }
+  .admin-form fieldset { padding: 16px; }
+  .admin-list > li { padding: 14px 16px; }
+  .admin-savebar { width: auto; justify-content: space-between; border-radius: 22px; }
+  .admin-savebar .btn { flex: 1; }
+  /* 16px stops iOS from zooming the page when a field is focused */
+  .admin-shell input, .admin-shell select, .admin-shell textarea { font-size: 16px; }
+}
+
+/* ---------- phones (up to 759px) ---------- */
+@media (max-width: 759px) {
+  body { font-size: 16.5px; }
+  .page-shell { width: calc(100% - 32px); }
+
+  .site-header { padding: calc(8px + env(safe-area-inset-top)) 12px 0; }
+  .site-header-inner { padding: 6px 6px 6px 16px; }
+  .header-cta { min-height: 42px; padding: 0 16px; font-size: 14px; }
+  .mobile-nav { left: 12px; right: 12px; }
+  .mobile-nav-link { min-height: 52px; font-size: 14px; }
+
+  .display-xl { font-size: clamp(2.6rem, 12.5vw, 3.6rem); }
+  .display-lg { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .display-md { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .hero-section { padding: 36px 0 32px; }
+  .hero-row { margin-top: 24px; gap: 20px; }
+  .hero-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 4px; }
+  .hero-actions .btn { width: 100%; min-height: 54px; }
+  .hero-actions .text-link { justify-content: center; }
+  .hero-graphic { max-width: min(340px, 100%); }
+
+  .flow { margin-top: 36px; padding: 16px; border-radius: 22px; }
+  .flow-steps { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .flow-step button { min-height: 92px; padding: 12px; border-radius: 16px; }
+  .flow-event { font-size: 18px; }
+  .flow-detail { font-size: 15px; min-height: 5.2em; }
+
+  .solver-tabs { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; border-radius: 999px; scrollbar-width: none; }
+  .solver-tab { flex: none; }
+  .solver-col { padding: 20px; border-radius: 20px; }
+  .solver-col ul { font-size: 16px; }
+
+  .work-list { border-radius: 22px; }
+  .work-row { grid-template-columns: 28px minmax(0, 1fr) 22px; gap: 10px 12px; padding: 20px 16px; }
+  .work-title { font-size: 1.75rem; }
+  .work-sum { font-size: 15px; }
+
+  .service-item { grid-template-columns: 1fr; padding: 22px; gap: 10px; }
+  .service-item > * { grid-column: 1 !important; justify-self: start; }
+  .about-monogram { max-width: 240px; border-radius: 36px; }
+  .contact-form { padding: 18px; }
+  .contact-detail { flex-wrap: wrap; gap: 4px 16px; overflow-wrap: anywhere; }
+
+  .case-hero { padding-top: 24px; }
+  .case-detail { flex: 1 1 100%; }
+  .case-cover { margin-top: 24px; border-radius: 20px; }
+  .case-body { padding: 32px 0; }
+  .case-block-image, .case-block-gallery, .case-block-video, .case-block-workflow, .case-block-comparison, .case-block-metrics { margin: 44px 0; }
+  .case-block-image figure, .case-block-gallery figure { padding: 10px; border-radius: 20px; }
+  .case-workflow-step { padding: 18px 16px 18px 56px; }
+  .case-comparison-grid > div { padding: 20px; }
+  .md p, .case-section p, .case-block-copy p { font-size: 17px; }
+  .md table { display: block; overflow-x: auto; }
+
+  .cta-band { margin: 56px 0; padding: 28px 22px; border-radius: 28px; }
+  .cta-band-inner { flex-direction: column; align-items: stretch; }
+  .cta-band::after { right: -190px; top: -210px; }
+  .cta-button { width: 100%; justify-content: center; min-height: 58px; }
+
+  .site-footer { padding-top: 36px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+  .footer-links { gap: 0 18px; }
+
+  .lightbox { width: 100vw; height: 100dvh; border-radius: 0; }
+  .lightbox-bar { flex-wrap: wrap; padding: 10px 12px; }
+  .lightbox-title { width: 100%; }
+  .lightbox-stage { padding: 8px; }
+}
+
+/* very small phones */
+@media (max-width: 374px) {
+  .flow-steps { grid-template-columns: 1fr; }
+  .brand-monogram { font-size: 24px; }
+  .header-cta { padding: 0 12px; }
+}
+
+/* phones held sideways: do not let the sticky header eat the screen */
+@media (max-height: 520px) and (orientation: landscape) {
+  .site-header { position: static; }
+  .hero-section { padding-top: 24px; }
+  .lightbox { width: 100vw; height: 100dvh; border-radius: 0; }
+}
+
+
+
+/* =========================================
+   CASE STUDY — MOBILE GRID OVERFLOW FIX
+   ========================================= */
+
+@media (max-width: 759px) {
+
+  /* Prevent grid children from expanding the page */
+  .case-body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+  }
+
+  .case-body > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Keep the On This Page navigation scrollable */
+  .case-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .case-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-rail > * {
+    flex: 0 0 auto;
+  }
+
+  /* Prevent text from forcing wider layouts */
+  .case-body h1,
+  .case-body h2,
+  .case-body h3,
+  .case-body p,
+  .case-body li {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep workflow and content sections within the page */
+  .case-block-workflow,
+  .case-workflow-grid,
+  .case-block-comparison,
+  .case-comparison-grid,
+  .case-block-metrics {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Scale case-study media proportionally */
+  .case-block-image img,
+  .case-block-gallery img,
+  .case-block-workflow img,
+  .case-cover img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .case-block-image figure,
+  .case-block-gallery figure {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 759px) {
+  .page-shell {
+    padding-bottom: calc(
+      110px + env(safe-area-inset-bottom)
+    );
+  }
+}
+
+
+/* =========================================
+   TABLET CASE STUDY RESPONSIVENESS
+   760px – 1023px
+   ========================================= */
+
+@media (min-width: 760px) and (max-width: 1023px) {
+
+  /* Use the available tablet width */
+  .case-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .case-detail {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .case-cover {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 16px;
+    box-sizing: border-box;
+  }
+
+  /* Single-column case-study content */
+  .case-body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+  }
+
+  .case-body > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Horizontal scrolling for section navigation */
+  .case-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .case-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-rail > * {
+    flex: 0 0 auto;
+  }
+
+  /* Prevent content from stretching the page */
+  .case-body h1,
+  .case-body h2,
+  .case-body h3,
+  .case-body p,
+  .case-body li,
+  .case-body figure {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+  }
+
+  /* Keep images responsive */
+  .case-block-image img,
+  .case-block-gallery img,
+  .case-block-workflow img,
+  .case-cover img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+
+/* =========================================
+   TABLET — CASE STUDY SECTION NAVIGATION
+   ========================================= */
+
+@media (min-width: 760px) and (max-width: 1023px) {
+  .case-rail {
+    position: static;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 8px 0;
+    margin: 20px 0 24px;
+
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    z-index: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .case-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-rail > * {
+    flex: 0 0 auto;
+  }
+
+  .case-rail > div,
+  .case-rail > ul,
+  .case-rail > ol {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .case-rail a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+
