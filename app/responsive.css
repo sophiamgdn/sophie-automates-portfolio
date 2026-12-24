@@ -20,7 +20,7 @@ body { overflow-x: clip; }
   .page-shell { width: calc(100% - 64px); }
   .brand-caption { display: none; }
   .hero-section { padding-top: 56px; }
-  .hero-graphic { max-width: 420px; justify-self: end; }
+  .hero-graphic {width: 100%; max-width: 420px; justify-self: center; align-self: center; margin-inline: auto;}
   .cta-band { margin: 72px 0; }
 }
 /* tablets show the top navigation instead of the phone tab bar */
