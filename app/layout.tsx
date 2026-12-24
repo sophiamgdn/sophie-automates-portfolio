@@ -1,6 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Instrument_Serif, Hanken_Grotesk } from 'next/font/google';
 import './globals.css';
+import './responsive.css';
 import { SITE, getContent } from '@/lib/content';
 import SiteChrome from '@/components/SiteChrome';
 
@@ -13,6 +14,8 @@ const seoFallback = {
   ogImage: '',
   twitterHandle: ''
 };
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#F5F4F0' };
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getContent('seo', seoFallback);
@@ -44,7 +47,7 @@ const structuredData = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth"className={`${serif.variable} ${sans.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
         <a href="#main" className="skip-link">Skip to content</a>
